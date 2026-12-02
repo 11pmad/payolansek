@@ -47,7 +47,6 @@ export default function App() {
   const intendedTabRef = useRef<NavTab | null>(pathToTab(window.location.pathname));
   const [activeTab, setActiveTab] = useState<NavTab>(initialTab);
   const [selectedMonth, setSelectedMonth] = useState<number>(currentCalendarMonth);
-  const [selectedKelurahan, setSelectedKelurahan] = useState<number>(0);
   const [selectedInputStep, setSelectedInputStep] = useState<UnifiedStepId>('kunjungan');
 
   const navigateTo = useCallback((tab: NavTab, replace = false) => {
@@ -109,7 +108,6 @@ export default function App() {
 
   const bootstrapForUser = async (authedUser: AuthUser) => {
     setUser(authedUser);
-    setSelectedKelurahan(authedUser.kelurahanIdx ?? 0);
     const targetTab = pathToTab(window.location.pathname) ?? intendedTabRef.current ?? 'dashboard';
     intendedTabRef.current = null;
     navigateTo(targetTab, true);
@@ -232,7 +230,7 @@ export default function App() {
     }
   };
 
-  const handleCopyPosyandu = async (targetMonth: number, kelurahanIdx: number) => {
+  const handleCopyPosyandu = async (targetMonth: number, kelurahanIdx?: number) => {
     if (!report || targetMonth <= 1) return;
     try {
       const updated = await copyPosyanduFromPrevMonth(
@@ -345,13 +343,8 @@ export default function App() {
                 onSelectMonth={setSelectedMonth}
                 kunjunganYear={kunjunganYear}
                 layananYear={layananYear}
-                onGoToInput={(m, kelIdx, sh) => {
-                  const targetKel =
-                    user.role === 'petugas' && user.kelurahanIdx !== null
-                      ? user.kelurahanIdx
-                      : kelIdx;
+                onGoToInput={(m, _kelIdx, sh) => {
                   setSelectedMonth(m);
-                  setSelectedKelurahan(targetKel);
                   setSelectedInputStep(sh === 'layanan' ? 'kelainan' : 'kunjungan');
                   navigateTo('input');
                 }}
@@ -373,10 +366,8 @@ export default function App() {
                 user={user}
                 report={report}
                 month={selectedMonth}
-                kelurahanIdx={selectedKelurahan}
                 step={selectedInputStep}
                 onChangeMonth={setSelectedMonth}
-                onChangeKelurahan={setSelectedKelurahan}
                 onChangeStep={setSelectedInputStep}
                 onSaveKunjungan={handleSaveKunjungan}
                 onSaveLayanan={handleSaveLayanan}

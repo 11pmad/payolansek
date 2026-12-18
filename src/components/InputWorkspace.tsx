@@ -510,7 +510,7 @@ export function InputWorkspace({
           <div className="rounded-lg border border-slate-100 bg-slate-50/70 px-3 py-2">
             <div className="text-[11px] text-slate-500">Capaian Standar (&gt;60 Th)</div>
             <div className="mt-0.5 text-base font-bold text-[#0D7A6F] tabular-nums">
-              {summaryK.komdatPct.toFixed(1)}%
+              {summaryK.komdatPct.toFixed(2)}%
             </div>
             <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-200/80">
               <div

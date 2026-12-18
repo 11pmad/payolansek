@@ -241,7 +241,7 @@ export function DashboardView({
           </div>
           <div className="mt-1 flex flex-wrap items-baseline gap-1.5 sm:mt-1.5 sm:gap-2">
             <p className="text-lg font-bold text-[#0D7A6F] tabular-nums sm:text-2xl">
-              {pctTotal.toFixed(1)}%
+              {pctTotal.toFixed(2)}%
             </p>
             <span className="text-[11px] font-medium text-slate-500 tabular-nums sm:text-xs">
               ({monthK.totals.komdatTotal.toLocaleString('id-ID')} lansia)
@@ -329,8 +329,8 @@ export function DashboardView({
                       style={{ width: `${Math.min(100, pct)}%` }}
                     />
                   </div>
-                  <span className="w-12 text-right text-xs font-semibold text-slate-700 tabular-nums">
-                    {filled ? `${pct.toFixed(1)}%` : '—'}
+                  <span className="w-14 text-right text-xs font-semibold text-slate-700 tabular-nums">
+                    {filled ? `${pct.toFixed(2)}%` : '—'}
                   </span>
                 </button>
               );
@@ -398,7 +398,7 @@ export function DashboardView({
                             />
                           </div>
                           <span className="text-xs font-semibold text-slate-700 tabular-nums">
-                            {pct.toFixed(1)}%
+                            {pct.toFixed(2)}%
                           </span>
                         </div>
                       </td>
@@ -471,7 +471,7 @@ export function DashboardView({
                   <td className="px-3 py-2.5 text-right tabular-nums">
                     {monthK.totals.komdatTotal} / {monthK.totals.sasTotal60}
                   </td>
-                  <td className="px-3 py-2.5 tabular-nums">{pctTotal.toFixed(1)}%</td>
+                  <td className="px-3 py-2.5 tabular-nums">{pctTotal.toFixed(2)}%</td>
                   <td className="px-3 py-2.5 text-right tabular-nums">{monthL.totals.kelainanTotal}</td>
                   <td colSpan={2} className="px-4 py-2.5 text-right text-xs font-normal text-slate-500">
                     Kunjungan {monthK.filledCount}/6 • Layanan {monthL.filledCount}/6

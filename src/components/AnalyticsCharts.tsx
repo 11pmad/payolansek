@@ -87,7 +87,7 @@ export function TrendChart({
             <span className="text-slate-600">
               Komdat &gt;60 Th:{' '}
               <strong className="text-amber-700">
-                {activePoint.komdatTotal} ({activePoint.komdatPct.toFixed(1)}%)
+                {activePoint.komdatTotal} ({activePoint.komdatPct.toFixed(2)}%)
               </strong>
             </span>
           </div>
@@ -252,7 +252,7 @@ export function KelurahanTargetChart({ items }: { items: KelurahanRankItem[] }) 
                   {idx + 1}. {item.name}
                 </span>
                 <span className="text-slate-600 tabular-nums">
-                  <strong>{item.komdatTotal}</strong> / {item.sasTotal60} ({item.komdatPct.toFixed(1)}%)
+                  <strong>{item.komdatTotal}</strong> / {item.sasTotal60} ({item.komdatPct.toFixed(2)}%)
                 </span>
               </div>
               <div className="relative h-3 w-full overflow-hidden rounded-full bg-slate-100">

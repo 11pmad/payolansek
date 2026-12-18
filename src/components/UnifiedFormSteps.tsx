@@ -420,7 +420,7 @@ export function UnifiedFormSteps({
                   <th
                     rowSpan={4}
                     title="Persentase Capaian Standar Komdat >60 Th"
-                    className="w-[74px] border border-slate-300 bg-slate-100 px-2 py-2 text-center font-bold leading-tight text-slate-800"
+                    className="w-[82px] border border-slate-300 bg-slate-100 px-2 py-2 text-center font-bold leading-tight text-slate-800"
                   >
                     Capaian
                     <span className="block text-[10px] font-medium text-slate-500">&gt;60 Th</span>
@@ -499,7 +499,7 @@ export function UnifiedFormSteps({
                         title={`Komdat >60 Th: ${rowComputed.komdatTotal} / ${rowComputed.sasTotal60}`}
                         className="border border-slate-300 bg-[#F0FDFA]/50 px-2 py-1.5 text-right font-bold text-[#0A645B] tabular-nums"
                       >
-                        {rowComputed.komdatPct.toFixed(1)}%
+                        {rowComputed.komdatPct.toFixed(2)}%
                       </td>
                       {kunjunganCols.map((col) => {
                         const lamaVal = rowComputed[col.lamaField] as number;
@@ -533,7 +533,7 @@ export function UnifiedFormSteps({
                   title={`Total Komdat >60 Th: ${kComputedTotals.komdatTotal} / ${kComputedTotals.sasTotal60}`}
                   className="border border-slate-300 bg-emerald-50 px-2 py-2 text-right font-bold text-[#0A645B] tabular-nums"
                 >
-                  {kComputedTotals.komdatPct.toFixed(1)}%
+                  {kComputedTotals.komdatPct.toFixed(2)}%
                 </td>
                 {kunjunganCols.map((col) => (
                   <Fragment key={`tot_${col.key}`}>

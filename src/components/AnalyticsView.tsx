@@ -185,10 +185,10 @@ export function AnalyticsView({
             <Award className="h-3.5 w-3.5 shrink-0 text-[#0D7A6F] sm:h-4 sm:w-4" aria-hidden="true" />
           </div>
           <p className="mt-1.5 text-xs font-bold text-slate-900 tabular-nums sm:mt-2 sm:text-sm">
-            {topKel ? `${topKel.name} (${topKel.komdatPct.toFixed(1)}%)` : '—'}
+            {topKel ? `${topKel.name} (${topKel.komdatPct.toFixed(2)}%)` : '—'}
           </p>
           <p className="mt-0.5 text-[11px] text-slate-500 tabular-nums sm:mt-1 sm:text-xs">
-            Terendah: {lowKel ? `${lowKel.name} (${lowKel.komdatPct.toFixed(1)}%)` : '—'}
+            Terendah: {lowKel ? `${lowKel.name} (${lowKel.komdatPct.toFixed(2)}%)` : '—'}
           </p>
         </div>
 

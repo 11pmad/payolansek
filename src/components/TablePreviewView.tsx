@@ -163,7 +163,7 @@ export function TablePreviewView({
                     {row.komdatTotal}
                   </td>
                   <td className="border border-slate-200 bg-teal-50/50 px-2 py-2 text-right font-semibold">
-                    {row.komdatPct.toFixed(1)}%
+                    {row.komdatPct.toFixed(2)}%
                   </td>
                   <td className="border border-slate-200 px-2 py-2 text-right">
                     {n(row.kem60_69A)}/{n(row.kem60_69B)}/{n(row.kem60_69C)}

@@ -418,6 +418,14 @@ export function UnifiedFormSteps({
                 <tr>
                   <StickyKelHeaders rowSpan={4} />
                   <th
+                    rowSpan={4}
+                    title="Persentase Capaian Standar Komdat >60 Th"
+                    className="w-[74px] border border-slate-300 bg-slate-100 px-2 py-2 text-center font-bold leading-tight text-slate-800"
+                  >
+                    Capaian
+                    <span className="block text-[10px] font-medium text-slate-500">&gt;60 Th</span>
+                  </th>
+                  <th
                     colSpan={12}
                     className={`border border-slate-300 px-3 py-2 text-center font-bold ${
                       lokasiTab === 'dalam'
@@ -487,6 +495,12 @@ export function UnifiedFormSteps({
                       className={isLockedOut ? 'bg-slate-50/70 text-slate-400' : 'hover:bg-slate-50/60'}
                     >
                       <StickyKelCells idx={kel.idx} label={kel.kunjunganLabel} />
+                      <td
+                        title={`Komdat >60 Th: ${rowComputed.komdatTotal} / ${rowComputed.sasTotal60}`}
+                        className="border border-slate-300 bg-[#F0FDFA]/50 px-2 py-1.5 text-right font-bold text-[#0A645B] tabular-nums"
+                      >
+                        {rowComputed.komdatPct.toFixed(1)}%
+                      </td>
                       {kunjunganCols.map((col) => {
                         const lamaVal = rowComputed[col.lamaField] as number;
                         const baruVal = rowDraft[col.baruField];
@@ -515,6 +529,12 @@ export function UnifiedFormSteps({
               </tbody>
 
               <JumlahFooterRow>
+                <td
+                  title={`Total Komdat >60 Th: ${kComputedTotals.komdatTotal} / ${kComputedTotals.sasTotal60}`}
+                  className="border border-slate-300 bg-emerald-50 px-2 py-2 text-right font-bold text-[#0A645B] tabular-nums"
+                >
+                  {kComputedTotals.komdatPct.toFixed(1)}%
+                </td>
                 {kunjunganCols.map((col) => (
                   <Fragment key={`tot_${col.key}`}>
                     <td className="border border-slate-300 px-2 py-2 text-right text-slate-700">
